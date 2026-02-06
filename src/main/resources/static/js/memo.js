@@ -1,3 +1,17 @@
+const buildHTML = (XHR) => {
+  const item = XHR.response;
+  const html = `
+    <div class="post">
+      <div class="post-date">
+        投稿日時：${item.createdAt}
+      </div>
+      <div class="post-content">
+        ${item.content}
+      </div>
+    </div>`;
+  return html;
+}
+
 function post(){
   //リクエストを送信する処理
   const submit = document.getElementById("submit");
@@ -9,6 +23,16 @@ function post(){
     XHR.open("POST","/posts",true)                //リクエストを初期化。非同期通信のためtrue
     XHR.responseType = "json";                    //サーバーからのレスポンスの形式を指定
     XHR.send(formData);
+    XHR.onload = () =>{
+      if (XHR.status != 200){
+        alert(`Error ${XHR.status}: ${XHR.response.error}`);
+        return null;                              //JavaScriptの処理から抜け出す
+      };
+      const list = document.getElementById("list");
+      const formText = document.getElementById("content");
+      list.insertAdjacentHTML("afterend",buildHTML(XHR));
+      formText.value = "";
+    };
   });
 };
 
