@@ -32,7 +32,7 @@ public class PostController {
     post.setContent(form.getContent());
     postRepository.insert(post);
     PostEntity resultPost = postRepository.findById(post.getId());
-    return ResponseEntity.ok(post);           //HTTPのステータスがOK
+    return ResponseEntity.ok(resultPost);           //HTTPのステータスがOK
   }
   
 }
